@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+:root {
+  /* Biome 1: Alam Udara Senja Hangat */
+  --sky-dawn: #f7e7d5;
+  --sky-cream: #fbf4ea;
+  --sky-linen: #f6efe4;
+  /* Biome 2: Alam Darat Sabana & Perbukitan */
+  --land-meadow: #ede7d8;
+  --land-sage: #e4dfd0;
+  --paper-card: #fffdf8;
+  --ink-earth: #231a14;
+  --ink-muted: #54453b;
+  --accent-terracotta: #a64224;
+  --accent-terracotta-hover: #833219;
+  --accent-olive: #355331;
+  --border-earth: #cec3ae;
+  /* Biome 3: Alam Laut Pelagis Dalam */
+  --ocean-upper: #103e52;
+  --ocean-mid: #0b2c3d;
+  --ocean-deep: #061822;
+  --ocean-card: #113748;
+  --ocean-border: #245268;
+  --ocean-ink: #edf5f8;
+  --ocean-muted: #b6d0de;
+  --accent-aqua: #8cd4e8;
+}
+
+@theme inline {
+  --color-background: var(--sky-linen);
+  --color-foreground: var(--ink-earth);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-lora);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #f6efe4;
+  color: #231a14;
+  font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.font-display {
+  font-family: var(--font-lora), Georgia, Cambria, serif;
+}
+
+/* Base layer interactive affordances & high-contrast keyboard focus (R-32, R-39) */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid #a64224;
+    outline-offset: 2px;
+  }
+
+  .ocean-zone :where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible,
+  [role="dialog"] :where(a[href], button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid #8cd4e8;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #ede7d8;
+}
+::-webkit-scrollbar-thumb {
+  background: #a99b87;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a64224;
+}
+
+/* =========================================================
+   GPU-Composited Three-Biome Animations (Pausable & A11y Safe)
+   ========================================================= */
+
+@keyframes cloud-drift-ltr {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(135vw, 0, 0); }
+}
+
+@keyframes cloud-drift-rtl {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-135vw, 0, 0); }
+}
+
+@keyframes branch-sway {
+  0%, 100% { transform: rotate(-0.45deg); }
+  50% { transform: rotate(0.45deg); }
+}
+
+@keyframes perched-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) scaleY(1); }
+  50% { transform: translate3d(0, -1px, 0) scaleY(1.025); }
+}
+
+@keyframes perched-head-look {
+  0%, 56%, 100% { transform: rotate(0deg); }
+  63%, 73% { transform: rotate(-11deg); }
+  80%, 88% { transform: rotate(8deg); }
+}
+
+@keyframes perched-tail-flick {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  76% { transform: rotate(8deg); }
+  82% { transform: rotate(-2deg); }
+  87% { transform: rotate(4deg); }
+}
+
+@keyframes grass-sway {
+  0%, 100% { transform: skewX(-4deg); }
+  50% { transform: skewX(5deg); }
+}
+
+@keyframes wave-swell-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-2.5%, 3px, 0); }
+}
+
+@keyframes wave-swell-b {
+  0%, 100% { transform: translate3d(-2%, 0, 0); }
+  50% { transform: translate3d(2%, -3px, 0); }
+}
+
+@keyframes caustic-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scaleX(1); opacity: 0.75; }
+  50% { transform: translate3d(18px, 4px, 0) scaleX(1.03); opacity: 1; }
+}
+
+@keyframes kelp-sway {
+  0%, 100% { transform: skewX(-5deg) rotate(-1deg); }
+  50% { transform: skewX(6deg) rotate(1.5deg); }
+}
+
+@keyframes fish-tail {
+  0%, 100% { transform: rotate(-13deg); }
+  50% { transform: rotate(13deg); }
+}
+
+@keyframes fish-swim-ltr {
+  0% { transform: translate3d(-14vw, 0, 0); }
+  25% { transform: translate3d(24vw, 14px, 0); }
+  50% { transform: translate3d(58vw, -10px, 0); }
+  75% { transform: translate3d(88vw, 12px, 0); }
+  100% { transform: translate3d(118vw, 0, 0); }
+}
+
+@keyframes fish-swim-rtl {
+  0% { transform: translate3d(114vw, 0, 0); }
+  25% { transform: translate3d(80vw, -12px, 0); }
+  50% { transform: translate3d(48vw, 12px, 0); }
+  75% { transform: translate3d(18vw, -10px, 0); }
+  100% { transform: translate3d(-16vw, 0, 0); }
+}
+
+@keyframes dolphin-swim-rtl {
+  0% { transform: translate3d(114vw, 12px, 0) rotate(-3deg); }
+  20% { transform: translate3d(88vw, -18px, 0) rotate(6deg); }
+  45% { transform: translate3d(56vw, 14px, 0) rotate(-5deg); }
+  72% { transform: translate3d(22vw, -14px, 0) rotate(5deg); }
+  100% { transform: translate3d(-18vw, 8px, 0) rotate(-2deg); }
+}
+
+@keyframes dolphin-fluke {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(16deg); }
+}
+
+@keyframes turtle-glide-ltr {
+  0% { transform: translate3d(-16vw, 0, 0) rotate(-2deg); }
+  30% { transform: translate3d(26vw, -18px, 0) rotate(-5deg); }
+  65% { transform: translate3d(70vw, 10px, 0) rotate(3deg); }
+  100% { transform: translate3d(116vw, -8px, 0) rotate(-1deg); }
+}
+
+@keyframes turtle-flipper {
+  0%, 100% { transform: rotate(-18deg) scaleY(1); }
+  45% { transform: rotate(22deg) scaleY(0.86); }
+}
+
+@keyframes jelly-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  35% { transform: translate3d(10px, -22px, 0) rotate(3deg); }
+  70% { transform: translate3d(-6px, -10px, 0) rotate(-1deg); }
+}
+
+@keyframes jelly-bell {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  40% { transform: scaleX(1.1) scaleY(0.84); }
+  70% { transform: scaleX(0.94) scaleY(1.06); }
+}
+
+@keyframes manta-wing {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.88); }
+}
+
+@keyframes bubble-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.55; }
+  85% { opacity: 0.45; }
+  100% { transform: translate3d(8px, -1100px, 0); opacity: 0; }
+}
+
+@keyframes leaf-drift {
+  0% { transform: translate3d(-40px, -18px, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.8; }
+  50% { transform: translate3d(180px, 24px, 0) rotate(135deg); opacity: 0.72; }
+  88% { opacity: 0.65; }
+  100% { transform: translate3d(380px, 64px, 0) rotate(260deg); opacity: 0; }
+}
+
+@keyframes reef-bubble {
+  0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+  18% { opacity: 0.65; }
+  65% { transform: translate3d(6px, -78px, 0) scale(1); opacity: 0.45; }
+  100% { transform: translate3d(-4px, -135px, 0) scale(1.1); opacity: 0; }
+}
+
+.anim-cloud-ltr {
+  animation: cloud-drift-ltr 72s linear infinite;
+  will-change: transform;
+}
+
+.anim-cloud-rtl {
+  animation: cloud-drift-rtl 92s linear infinite;
+  will-change: transform;
+}
+
+.anim-branch-sway {
+  transform-origin: top right;
+  animation: branch-sway 9s ease-in-out infinite;
+}
+
+.anim-perched-breathe {
+  transform-origin: 42% 82%;
+  animation: perched-breathe 3.8s ease-in-out infinite;
+}
+
+.anim-perched-head {
+  transform-origin: 15px 13px;
+  animation: perched-head-look 7.5s ease-in-out infinite;
+}
+
+.anim-perched-tail {
+  transform-origin: 24px 27px;
+  animation: perched-tail-flick 6.2s ease-in-out infinite;
+}
+
+.anim-grass-sway {
+  transform-origin: bottom center;
+  animation: grass-sway var(--grass-duration, 5.4s) ease-in-out infinite;
+}
+
+.anim-wave-a {
+  animation: wave-swell-a 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-wave-b {
+  animation: wave-swell-b 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-caustic {
+  animation: caustic-drift 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-kelp-sway {
+  transform-origin: bottom center;
+  animation: kelp-sway var(--kelp-duration, 6.2s) ease-in-out infinite;
+}
+
+.anim-fish-tail {
+  transform-origin: 14px 14px;
+  animation: fish-tail var(--swim-duration, 0.8s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-fish-ltr {
+  animation: fish-swim-ltr var(--fish-duration, 26s) linear infinite;
+  will-change: transform;
+}
+
+.anim-fish-rtl {
+  animation: fish-swim-rtl var(--fish-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.anim-dolphin-rtl {
+  animation: dolphin-swim-rtl 34s linear infinite;
+  will-change: transform;
+}
+
+.anim-dolphin-fluke {
+  transform-origin: 24px 24px;
+  animation: dolphin-fluke 1.15s ease-in-out infinite;
+}
+
+.anim-turtle-ltr {
+  animation: turtle-glide-ltr 46s linear infinite;
+  will-change: transform;
+}
+
+.anim-turtle-flipper {
+  transform-origin: 44px 22px;
+  animation: turtle-flipper 2.8s ease-in-out infinite;
+}
+
+.anim-jelly-float {
+  animation: jelly-float var(--jelly-duration, 10s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-jelly-bell {
+  transform-origin: 24px 16px;
+  animation: jelly-bell var(--jelly-pulse, 3.2s) ease-in-out infinite;
+}
+
+.anim-manta-wing {
+  transform-origin: 35px 22px;
+  animation: manta-wing 3.2s ease-in-out infinite;
+}
+
+.anim-bubble-rise {
+  animation: bubble-rise var(--bubble-duration, 16s) linear infinite;
+  will-change: transform, opacity;
+}
+
+.anim-leaf-drift {
+  animation: leaf-drift var(--leaf-duration, 14s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-reef-bubble {
+  animation: reef-bubble var(--reef-bubble-duration, 7s) ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Global pause control (R-39) */
+html[data-motion="paused"] .anim-cloud-ltr,
+html[data-motion="paused"] .anim-cloud-rtl,
+html[data-motion="paused"] .anim-branch-sway,
+html[data-motion="paused"] .anim-perched-breathe,
+html[data-motion="paused"] .anim-perched-head,
+html[data-motion="paused"] .anim-perched-tail,
+html[data-motion="paused"] .anim-grass-sway,
+html[data-motion="paused"] .anim-wave-a,
+html[data-motion="paused"] .anim-wave-b,
+html[data-motion="paused"] .anim-caustic,
+html[data-motion="paused"] .anim-kelp-sway,
+html[data-motion="paused"] .anim-fish-tail,
+html[data-motion="paused"] .anim-fish-ltr,
+html[data-motion="paused"] .anim-fish-rtl,
+html[data-motion="paused"] .anim-dolphin-rtl,
+html[data-motion="paused"] .anim-dolphin-fluke,
+html[data-motion="paused"] .anim-turtle-ltr,
+html[data-motion="paused"] .anim-turtle-flipper,
+html[data-motion="paused"] .anim-jelly-float,
+html[data-motion="paused"] .anim-jelly-bell,
+html[data-motion="paused"] .anim-manta-wing,
+html[data-motion="paused"] .anim-bubble-rise,
+html[data-motion="paused"] .anim-leaf-drift,
+html[data-motion="paused"] .anim-reef-bubble {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-cloud-ltr,
+  .anim-cloud-rtl,
+  .anim-branch-sway,
+  .anim-perched-breathe,
+  .anim-perched-head,
+  .anim-perched-tail,
+  .anim-grass-sway,
+  .anim-wave-a,
+  .anim-wave-b,
+  .anim-caustic,
+  .anim-kelp-sway,
+  .anim-fish-tail,
+  .anim-fish-ltr,
+  .anim-fish-rtl,
+  .anim-dolphin-rtl,
+  .anim-dolphin-fluke,
+  .anim-turtle-ltr,
+  .anim-turtle-flipper,
+  .anim-jelly-float,
+  .anim-jelly-bell,
+  .anim-manta-wing,
+  .anim-bubble-rise,
+  .anim-leaf-drift,
+  .anim-reef-bubble {
+    animation: none !important;
+  }
+}
