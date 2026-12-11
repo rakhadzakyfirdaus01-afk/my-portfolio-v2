@@ -145,9 +145,8 @@ export const projects: Project[] = [
     description:
       "Pusat peluncur dan pengelola seluruh ekosistem aplikasi pribadi (DNA AI, FindGadget, DeskControl) bergaya desktop client dengan deteksi aplikasi lokal, notifikasi pembaruan otomatis, uninstaller native, serta pendamping Android.",
     tags: ["Next.js 16", "Electron", "Expo React Native", "Firebase", "TypeScript"],
-    image: "/app-launcher-icon.png",
-    imageMode: "icon",
-    iconBg: "#141413",
+    image: "/app-launcher-preview.png",
+    imageMode: "screenshot",
     liveUrl: "https://app-launcher-ochre.vercel.app/",
     caseStudy: {
       company: "Rakha App Ecosystem",
@@ -195,9 +194,8 @@ export const projects: Project[] = [
     description:
       "Aplikasi pelacakan perangkat dua arah antara laptop Windows dan HP Android melalui cloud dashboard: telemetri baterai real-time, lokasi GPS latar belakang, sirene system tray, lampu strobe layar, serta kontrol senter kamera.",
     tags: ["Next.js 16", "Electron", "Expo React Native", "Firebase", "TypeScript"],
-    image: "/findgadget-icon.png",
-    imageMode: "icon",
-    iconBg: "#e8f3fc",
+    image: "/findgadget-preview.png",
+    imageMode: "screenshot",
     liveUrl: "https://find-gadget.vercel.app/",
     caseStudy: {
       company: "Rakha App Ecosystem",
@@ -245,9 +243,8 @@ export const projects: Project[] = [
     description:
       "Pengendali jarak jauh laptop Windows dari HP Android maupun Web dalam ekosistem App Launcher: kendali pemutar media, master volume, matikan layar, timer sleep atau restart aman, serta pantauan langsung CPU, RAM, dan Disk.",
     tags: ["Next.js", "Electron", "Expo React Native", "Firebase", "Node.js"],
-    image: "/deskcontrol-icon.png",
-    imageMode: "icon",
-    iconBg: "#1b1a18",
+    image: "/deskcontrol-preview.png",
+    imageMode: "screenshot",
     liveUrl: "https://desk-control-three.vercel.app/",
     caseStudy: {
       company: "Rakha App Ecosystem",

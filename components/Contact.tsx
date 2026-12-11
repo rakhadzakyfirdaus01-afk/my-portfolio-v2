@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Mail, MapPin, Send } from "lucide-react";
+import { MessageCircle, Mail, MapPin, Send, Copy, Check } from "lucide-react";
 
 function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -39,6 +39,29 @@ export default function Contact() {
   const [nama, setNama] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [statusMsg, setStatusMsg] = useState("");
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    const email = "rakhadzakyfirdaus01@gmail.com";
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = email;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2400);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
 
   const handleSendWA = (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,10 +114,10 @@ export default function Contact() {
                 </a>
               </li>
 
-              <li>
+              <li className="flex items-center justify-between gap-2 py-2">
                 <a
                   href="mailto:rakhadzakyfirdaus01@gmail.com"
-                  className="flex min-h-[56px] items-center gap-3.5 py-3.5 text-[#edf5f8] transition-colors hover:text-[#8cd4e8]"
+                  className="flex min-h-[48px] min-w-0 flex-1 items-center gap-3.5 py-1.5 text-[#edf5f8] transition-colors hover:text-[#8cd4e8]"
                 >
                   <Mail size={18} aria-hidden="true" className="shrink-0 text-[#8cd4e8]" />
                   <div className="min-w-0">
@@ -104,6 +127,24 @@ export default function Contact() {
                     </div>
                   </div>
                 </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Salin alamat email rakhadzakyfirdaus01@gmail.com"
+                  data-copy-email={emailCopied ? "copied" : "idle"}
+                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                    emailCopied
+                      ? "border-[#8cd4e8] bg-[#8cd4e8] text-[#061822]"
+                      : "border-[#5890aa] bg-[#0a2634] text-[#edf5f8] hover:bg-[#14445a]"
+                  }`}
+                >
+                  {emailCopied ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )}
+                  <span>{emailCopied ? "Tersalin" : "Salin"}</span>
+                </button>
               </li>
 
               <li>
